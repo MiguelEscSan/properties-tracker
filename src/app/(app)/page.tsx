@@ -1,17 +1,15 @@
+import { TODAY, YEAR } from "@/lib/config";
 import Link from "next/link";
 import {
   getOwners,
   getProperties,
   getSettings,
   getTransactions,
-  TODAY,
 } from "@/lib/db";
 import { getPropertyBalances, getRentStatus } from "@/lib/allocation";
 import { formatEuro } from "@/lib/format";
 import { summarizeYear } from "@/lib/summary";
 import { StatCard } from "@/components/StatCard";
-
-const YEAR = 2026;
 
 export default async function OverviewPage() {
   const [owners, properties, transactions, settings] = await Promise.all([

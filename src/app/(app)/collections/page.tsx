@@ -1,7 +1,7 @@
+import { TODAY } from "@/lib/config";
 import {
   getProperties,
   getTransactions,
-  TODAY,
 } from "@/lib/db";
 import { getRentStatus, type RentStatus } from "@/lib/allocation";
 import { formatEuro } from "@/lib/format";

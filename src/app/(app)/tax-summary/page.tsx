@@ -1,12 +1,10 @@
+import { TODAY, YEAR } from "@/lib/config";
 import { getOwners, getSettings, getTransactions } from "@/lib/db";
 import { splitBetweenPartners } from "@/lib/allocation";
 import { formatEuro } from "@/lib/format";
 import { createTransaction } from "@/lib/actions";
-import { TODAY } from "@/lib/db";
 import CompanyExpenseDialog from "@/components/CompanyExpenseDialog";
 import { StatCard } from "@/components/StatCard";
-
-const YEAR = 2026;
 
 export default async function TaxSummaryPage() {
   const [owners, settings, transactions] = await Promise.all([
