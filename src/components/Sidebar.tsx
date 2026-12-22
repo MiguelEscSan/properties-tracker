@@ -18,7 +18,7 @@ export default function Sidebar() {
   return (
     <aside className="flex w-56 shrink-0 flex-col gap-1 border-r border-line bg-sidebar p-5">
       <div className="mb-7 text-lg font-bold text-accent">
-        Cuentas de fincas
+        Casa Común
       </div>
       {ITEMS.map((item) => {
         const active =
