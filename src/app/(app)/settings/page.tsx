@@ -1,8 +1,8 @@
-import { getOwners, getSettings } from "@/services";
+import { services } from "@/services";
 import { formatPercent } from "@/lib/format";
 
 export default async function SettingsPage() {
-  const [owners, settings] = await Promise.all([getOwners(), getSettings()]);
+  const [owners, settings] = await Promise.all([services.owners.list(), services.settings.get()]);
   const partners = owners.filter((o) => o.role === "partner");
 
   return (

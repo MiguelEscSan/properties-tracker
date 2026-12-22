@@ -1,8 +1,5 @@
 import { TODAY } from "@/lib/config";
-import {
-  getProperties,
-  getTransactions,
-} from "@/services";
+import { services } from "@/services";
 import { getRentStatus, type RentStatus } from "@/lib/allocation";
 import { formatEuro } from "@/lib/format";
 import { StatCard } from "@/components/StatCard";
@@ -17,8 +14,8 @@ const STATUS_BADGE: Record<RentStatus, { text: string; className: string }> = {
 };
 
 export default async function CollectionsPage() {
-  const properties = await getProperties();
-  const transactions = await getTransactions();
+  const properties = await services.properties.list();
+  const transactions = await services.transactions.list();
 
   const rows = properties.map((p) => ({
     p,

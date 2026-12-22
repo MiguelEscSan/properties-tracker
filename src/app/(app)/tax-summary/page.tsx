@@ -1,5 +1,5 @@
 import { TODAY, YEAR } from "@/lib/config";
-import { getOwners, getSettings, getTransactions } from "@/services";
+import { services } from "@/services";
 import { splitBetweenPartners } from "@/lib/allocation";
 import { formatEuro } from "@/lib/format";
 import { createTransaction } from "@/lib/actions";
@@ -8,9 +8,9 @@ import { StatCard } from "@/components/StatCard";
 
 export default async function TaxSummaryPage() {
   const [owners, settings, transactions] = await Promise.all([
-    getOwners(),
-    getSettings(),
-    getTransactions(),
+    services.owners.list(),
+    services.settings.get(),
+    services.transactions.list(),
   ]);
 
   const deductible = transactions.filter(

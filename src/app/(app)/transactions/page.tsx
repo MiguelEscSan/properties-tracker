@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { getOwners, getProperties, getTransactions, getWorks } from "@/services";
+import { services } from "@/services";
 import { validateTransaction } from "@/lib/allocation";
 import { formatDate, formatEuro } from "@/lib/format";
 import type { Owner, Property, Scope, Transaction } from "@/lib/types";
@@ -25,8 +25,8 @@ export default async function TransactionsPage({
 }: {
   searchParams: Promise<{ scope?: string }>;
 }) {
-  const works = await getWorks();
-  const transactions = await getTransactions();
+  const works = await services.works.list();
+  const transactions = await services.transactions.list();
   const invalid = transactions.filter((t) => validateTransaction(t, works)).length;
 
   return (
@@ -64,9 +64,9 @@ async function TransactionList({
 }) {
   const { scope = "all" } = await searchParams;
   const [owners, properties, transactions] = await Promise.all([
-    getOwners(),
-    getProperties(),
-    getTransactions(),
+    services.owners.list(),
+    services.properties.list(),
+    services.transactions.list(),
   ]);
 
   const list = transactions

@@ -1,5 +1,5 @@
 import { TODAY } from "@/lib/config";
-import { getLoans, getTransactions, getWorks } from "@/services";
+import { services } from "@/services";
 import { amortizationSchedule, monthlyPayment } from "@/lib/allocation";
 import { createLoan, createTransaction, createWorkWithExpenses } from "@/lib/actions";
 import { formatDate, formatEuro, formatPercent } from "@/lib/format";
@@ -18,9 +18,9 @@ const WORKS_TYPE_OPTIONS = [
 
 export default async function WorksAndLoanPage() {
   const [works, loans, transactions] = await Promise.all([
-    getWorks(),
-    getLoans(),
-    getTransactions(),
+    services.works.list(),
+    services.loans.list(),
+    services.transactions.list(),
   ]);
 
   const loanOptions = loans.map((l) => ({ value: l.id, label: l.name }));

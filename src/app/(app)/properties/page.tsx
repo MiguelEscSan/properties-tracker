@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { getProperties } from "@/services";
+import { services } from "@/services";
 import { formatDate } from "@/lib/format";
 
 export default async function PropertiesPage() {
-  const properties = await getProperties();
+  const properties = await services.properties.list();
 
   return (
     <>

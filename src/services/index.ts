@@ -1,23 +1,27 @@
-import type { DataService } from "./contracts";
-import { createMockDataService } from "./mock/mock-data-service";
+import { createMockLoansService } from "./loans/mock";
+import { createMockOwnersService } from "./owners/mock";
+import { createMockPropertiesService } from "./properties/mock";
+import { createMockSettingsService } from "./settings/mock";
+import { createMockTransactionsService } from "./transactions/mock";
+import { createMockWorksService } from "./works/mock";
 
 /*
  * Single switch point for the data backend.
- * To move to Supabase: implement DataService in ./supabase and change the line below.
- * Nothing else in the app imports a concrete backend.
+ * To move to Supabase: create ./supabase/<domain>.ts for each domain and change
+ * the factories below. Pages and actions only import the domain services from here.
  */
-const service: DataService = createMockDataService();
+export const services = {
+  owners: createMockOwnersService(),
+  properties: createMockPropertiesService(),
+  transactions: createMockTransactionsService(),
+  works: createMockWorksService(),
+  loans: createMockLoansService(),
+  settings: createMockSettingsService(),
+};
 
-export const getOwners = () => service.getOwners();
-export const getProperties = () => service.getProperties();
-export const getProperty = (id: string) => service.getProperty(id);
-export const getTransactions = () => service.getTransactions();
-export const getWorks = () => service.getWorks();
-export const getLoans = () => service.getLoans();
-export const getSettings = () => service.getSettings();
-export const addTransaction = (tx: Parameters<DataService["addTransaction"]>[0]) =>
-  service.addTransaction(tx);
-export const addWork = (work: Parameters<DataService["addWork"]>[0]) => service.addWork(work);
-export const addLoan = (loan: Parameters<DataService["addLoan"]>[0]) => service.addLoan(loan);
-
-export type { DataService } from "./contracts";
+export type { OwnersService } from "./owners/contract";
+export type { PropertiesService } from "./properties/contract";
+export type { TransactionsService } from "./transactions/contract";
+export type { WorksService } from "./works/contract";
+export type { LoansService } from "./loans/contract";
+export type { SettingsService } from "./settings/contract";

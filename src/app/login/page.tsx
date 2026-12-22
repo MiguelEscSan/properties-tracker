@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { getOwners } from "@/services";
+import { services } from "@/services";
 
 export default async function LoginPage() {
-  const owners = await getOwners();
+  const owners = await services.owners.list();
   const names = owners.map((o) => o.name).join(", ");
 
   return (

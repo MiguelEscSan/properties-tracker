@@ -1,11 +1,6 @@
 import { TODAY, YEAR } from "@/lib/config";
 import Link from "next/link";
-import {
-  getOwners,
-  getProperties,
-  getSettings,
-  getTransactions,
-} from "@/services";
+import { services } from "@/services";
 import { getPropertyBalances, getRentStatus } from "@/lib/allocation";
 import { formatEuro } from "@/lib/format";
 import { summarizeYear } from "@/lib/summary";
@@ -13,10 +8,10 @@ import { StatCard } from "@/components/StatCard";
 
 export default async function OverviewPage() {
   const [owners, properties, transactions, settings] = await Promise.all([
-    getOwners(),
-    getProperties(),
-    getTransactions(),
-    getSettings(),
+    services.owners.list(),
+    services.properties.list(),
+    services.transactions.list(),
+    services.settings.get(),
   ]);
 
   const balances = getPropertyBalances(YEAR, properties, transactions);

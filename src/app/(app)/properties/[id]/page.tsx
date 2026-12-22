@@ -1,7 +1,7 @@
 import { TODAY } from "@/lib/config";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getProperties, getProperty, getTransactions } from "@/services";
+import { services } from "@/services";
 import { getRentStatus } from "@/lib/allocation";
 import { createTransaction } from "@/lib/actions";
 import { OWN_CATEGORY_LABELS } from "@/lib/labels";
@@ -11,7 +11,7 @@ import PropertyTabs from "@/components/PropertyTabs";
 import ExpenseDialog from "@/components/ExpenseDialog";
 
 export async function generateStaticParams() {
-  const properties = await getProperties();
+  const properties = await services.properties.list();
   return properties.map((p) => ({ id: p.id }));
 }
 
@@ -21,10 +21,10 @@ export default async function PropertyPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const property = await getProperty(id);
+  const property = await services.properties.get(id);
   if (!property) notFound();
 
-  const transactions = await getTransactions();
+  const transactions = await services.transactions.list();
   const ownExpenses = transactions
     .filter((t) => t.kind === "expense" && t.scope === "own" && t.propertyId === property.id)
     .sort((a, b) => b.date.localeCompare(a.date));

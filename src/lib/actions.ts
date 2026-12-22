@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { isOwnCategory, validateTransaction } from "./allocation";
 import { parseDecimal, readOptionalText, readPositiveNumber, readText } from "./form";
-import { addLoan, addTransaction, addWork, getWorks } from "@/services";
+import { services } from "@/services";
 import type {
   Loan,
   OwnCategory,
@@ -42,10 +42,10 @@ export async function createTransaction(formData: FormData): Promise<void> {
 
   if (!tx.date || !tx.description) throw new Error("Date and description are required.");
 
-  const problem = validateTransaction(tx, await getWorks());
+  const problem = validateTransaction(tx, await services.works.list());
   if (problem) throw new Error(problem);
 
-  await addTransaction(tx);
+  await services.transactions.add(tx);
   revalidatePath("/", "layout");
 }
 
@@ -84,14 +84,14 @@ export async function createWorkWithExpenses(formData: FormData): Promise<void> 
   }));
 
   // Validate everything before saving anything, so a bad line does not leave a half-created work.
-  const worksAfter = [...(await getWorks()), work];
+  const worksAfter = [...(await services.works.list()), work];
   for (const tx of txs) {
     const problem = validateTransaction(tx, worksAfter);
     if (problem) throw new Error(`${tx.description}: ${problem}`);
   }
 
-  await addWork(work);
-  for (const tx of txs) await addTransaction(tx);
+  await services.works.add(work);
+  for (const tx of txs) await services.transactions.add(tx);
   revalidatePath("/works-and-loan");
   revalidatePath("/", "layout");
 }
@@ -107,6 +107,6 @@ export async function createLoan(formData: FormData): Promise<void> {
     startDate: readText(formData, "startDate"),
   };
   if (!loan.name || !loan.startDate) throw new Error("Name and start date are required.");
-  await addLoan(loan);
+  await services.loans.add(loan);
   revalidatePath("/works-and-loan");
 }
