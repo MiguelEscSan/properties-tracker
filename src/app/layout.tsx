@@ -9,7 +9,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Gestor de fincas",
+  title: "Cuentas de fincas",
   description: "Accounts for the properties and the partners' company expenses",
 };
 
