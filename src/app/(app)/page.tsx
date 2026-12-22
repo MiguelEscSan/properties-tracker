@@ -6,12 +6,9 @@ import {
   getTransactions,
   TODAY,
 } from "@/lib/db";
-import {
-  getPropertyBalances,
-  getRentStatus,
-  splitBetweenPartners,
-} from "@/lib/allocation";
+import { getPropertyBalances, getRentStatus } from "@/lib/allocation";
 import { formatEuro } from "@/lib/format";
+import { summarizeYear } from "@/lib/summary";
 
 const YEAR = 2026;
 
@@ -24,17 +21,11 @@ export default async function OverviewPage() {
   ]);
 
   const balances = getPropertyBalances(YEAR, properties, transactions);
-  const inYear = transactions.filter((t) => t.date.startsWith(String(YEAR)));
-  const income = inYear
-    .filter((t) => t.kind === "income")
-    .reduce((s, t) => s + t.amount, 0);
-  const commonAndWorks = inYear
-    .filter((t) => t.scope === "common" || t.scope === "works")
-    .reduce((s, t) => s + t.amount, 0);
-  const companyTotal = inYear
-    .filter((t) => t.scope === "company")
-    .reduce((s, t) => s + t.amount, 0);
-  const partnerShares = splitBetweenPartners(companyTotal, settings.partnerShares);
+  const { income, commonAndWorks, companyTotal, partnerShares } = summarizeYear(
+    YEAR,
+    transactions,
+    settings,
+  );
 
   const month = TODAY.slice(0, 7);
   const pending = properties
