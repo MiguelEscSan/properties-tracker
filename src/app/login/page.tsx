@@ -51,7 +51,6 @@ async function LoginForm({ searchParams }: { searchParams: Promise<{ error?: str
         <button type="submit" className="rounded-lg bg-accent py-3 font-semibold text-white">
           Entrar
         </button>
-        <p className="text-center text-xs text-muted">Demo: la clave es «demo».</p>
       </form>
     </div>
   );

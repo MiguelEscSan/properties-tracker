@@ -2,10 +2,17 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { services } from "@/services";
 import { SESSION_COOKIE } from "./session-cookie";
+import { createSessionToken, readSessionToken } from "./session-token";
 
-/** Starts a session for an owner. */
+function sessionSecret(): string {
+  const secret = process.env.SESSION_SECRET;
+  if (!secret) throw new Error("SESSION_SECRET is required to sign sessions.");
+  return secret;
+}
+
+/** Starts a session for an owner. The cookie value is signed, so it cannot be forged. */
 export async function startSession(userId: string): Promise<void> {
-  (await cookies()).set(SESSION_COOKIE, userId, {
+  (await cookies()).set(SESSION_COOKIE, createSessionToken(userId, sessionSecret()), {
     httpOnly: true,
     sameSite: "lax",
     path: "/",
@@ -14,11 +21,12 @@ export async function startSession(userId: string): Promise<void> {
 }
 
 /**
- * Server-side guard. The proxy only checks that a cookie exists; this confirms the
- * owner really exists before any protected page renders.
+ * Server-side guard. The proxy only checks that a cookie exists; this verifies the
+ * signature and that the owner really exists before any protected page renders.
  */
 export async function requireSession(): Promise<string> {
-  const userId = (await cookies()).get(SESSION_COOKIE)?.value;
+  const value = (await cookies()).get(SESSION_COOKIE)?.value;
+  const userId = value ? readSessionToken(value, sessionSecret()) : undefined;
   const owners = await services.owners.list();
   if (!userId || !owners.some((o) => o.id === userId)) redirect("/login");
   return userId;
