@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { isOwnCategory, validateTransaction } from "./allocation";
+import { parseDecimal, readOptionalText, readPositiveNumber, readText } from "./form";
 import { addLoan, addTransaction, addWork, getWorks } from "./db";
 import type {
   Loan,
@@ -12,37 +13,20 @@ import type {
   WorksType,
 } from "./types";
 
-// Form values arrive as strings: read them safely.
-function text(formData: FormData, key: string): string {
-  return String(formData.get(key) ?? "").trim();
-}
-
-function positiveNumber(formData: FormData, key: string): number {
-  const value = Number(text(formData, key).replace(",", "."));
-  if (!Number.isFinite(value) || value <= 0) {
-    throw new Error(`«${key}» must be a positive number.`);
-  }
-  return value;
-}
-
-function optional(formData: FormData, key: string): string | undefined {
-  return text(formData, key) || undefined;
-}
-
 /** Records an income, an own expense, a common expense, a works expense or a company expense. */
 export async function createTransaction(formData: FormData): Promise<void> {
-  const scope = text(formData, "scope") as Scope | "income";
-  const categoryText = text(formData, "category");
+  const scope = readText(formData, "scope") as Scope | "income";
+  const categoryText = readText(formData, "category");
 
   const tx: Transaction = {
     id: crypto.randomUUID(),
-    date: text(formData, "date"),
+    date: readText(formData, "date"),
     kind: scope === "income" ? "income" : "expense",
-    description: text(formData, "description"),
-    amount: positiveNumber(formData, "amount"),
-    propertyId: optional(formData, "propertyId"),
-    workId: optional(formData, "workId"),
-    worksType: optional(formData, "worksType") as WorksType | undefined,
+    description: readText(formData, "description"),
+    amount: readPositiveNumber(formData, "amount"),
+    propertyId: readOptionalText(formData, "propertyId"),
+    workId: readOptionalText(formData, "workId"),
+    worksType: readOptionalText(formData, "worksType") as WorksType | undefined,
   };
 
   if (scope !== "income") {
@@ -51,8 +35,8 @@ export async function createTransaction(formData: FormData): Promise<void> {
       tx.category = categoryText as OwnCategory;
     }
     if (scope === "company") {
-      tx.paidBy = text(formData, "paidBy") || undefined;
-      tx.deductible = text(formData, "deductible") === "on";
+      tx.paidBy = readText(formData, "paidBy") || undefined;
+      tx.deductible = readText(formData, "deductible") === "on";
     }
   }
 
@@ -75,7 +59,7 @@ interface WizardPayload {
  * (optional) and the loan that finances it (optional).
  */
 export async function createWorkWithExpenses(formData: FormData): Promise<void> {
-  const payload = JSON.parse(text(formData, "payload") || "{}") as WizardPayload;
+  const payload = JSON.parse(readText(formData, "payload") || "{}") as WizardPayload;
   const { work: data, expenses = [] } = payload;
 
   if (!data?.name || !data?.startDate) throw new Error("Name and start date are required.");
@@ -116,11 +100,11 @@ export async function createWorkWithExpenses(formData: FormData): Promise<void> 
 export async function createLoan(formData: FormData): Promise<void> {
   const loan: Loan = {
     id: crypto.randomUUID(),
-    name: text(formData, "name"),
-    principal: positiveNumber(formData, "principal"),
-    annualRate: Number(text(formData, "annualRate").replace(",", ".")),
-    years: positiveNumber(formData, "years"),
-    startDate: text(formData, "startDate"),
+    name: readText(formData, "name"),
+    principal: readPositiveNumber(formData, "principal"),
+    annualRate: parseDecimal(readText(formData, "annualRate")),
+    years: readPositiveNumber(formData, "years"),
+    startDate: readText(formData, "startDate"),
   };
   if (!loan.name || !loan.startDate) throw new Error("Name and start date are required.");
   await addLoan(loan);

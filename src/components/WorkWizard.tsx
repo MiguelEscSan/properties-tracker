@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { parseDecimal } from "@/lib/form";
 import Modal from "./Modal";
 
 export interface Option {
@@ -86,7 +87,7 @@ export default function WorkWizard({
         date: l.date,
         worksType: l.worksType,
         description: l.description.trim(),
-        amount: Number(l.amount.replace(",", ".")),
+        amount: parseDecimal(l.amount),
       })),
   });
 
