@@ -1,5 +1,5 @@
 import { TODAY, YEAR } from "@/lib/config";
-import { getOwners, getSettings, getTransactions } from "@/lib/db";
+import { getOwners, getSettings, getTransactions } from "@/services";
 import { splitBetweenPartners } from "@/lib/allocation";
 import { formatEuro } from "@/lib/format";
 import { createTransaction } from "@/lib/actions";

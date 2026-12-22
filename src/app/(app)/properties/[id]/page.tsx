@@ -1,7 +1,7 @@
 import { TODAY } from "@/lib/config";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getProperties, getProperty, getTransactions } from "@/lib/db";
+import { getProperties, getProperty, getTransactions } from "@/services";
 import { getRentStatus } from "@/lib/allocation";
 import { createTransaction } from "@/lib/actions";
 import { OWN_CATEGORY_LABELS } from "@/lib/labels";

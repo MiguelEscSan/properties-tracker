@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getOwners } from "@/lib/db";
+import { getOwners } from "@/services";
 
 export default async function LoginPage() {
   const owners = await getOwners();

@@ -1,4 +1,4 @@
-import { getOwners, getSettings } from "@/lib/db";
+import { getOwners, getSettings } from "@/services";
 import { formatPercent } from "@/lib/format";
 
 export default async function SettingsPage() {

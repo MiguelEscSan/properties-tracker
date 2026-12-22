@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { getOwners, getProperties, getTransactions, getWorks } from "@/lib/db";
+import { getOwners, getProperties, getTransactions, getWorks } from "@/services";
 import { validateTransaction } from "@/lib/allocation";
 import { formatDate, formatEuro } from "@/lib/format";
 import type { Owner, Property, Scope, Transaction } from "@/lib/types";

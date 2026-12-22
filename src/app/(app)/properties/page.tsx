@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getProperties } from "@/lib/db";
+import { getProperties } from "@/services";
 import { formatDate } from "@/lib/format";
 
 export default async function PropertiesPage() {

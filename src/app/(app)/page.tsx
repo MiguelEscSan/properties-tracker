@@ -5,7 +5,7 @@ import {
   getProperties,
   getSettings,
   getTransactions,
-} from "@/lib/db";
+} from "@/services";
 import { getPropertyBalances, getRentStatus } from "@/lib/allocation";
 import { formatEuro } from "@/lib/format";
 import { summarizeYear } from "@/lib/summary";

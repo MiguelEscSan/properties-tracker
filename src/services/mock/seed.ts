@@ -5,7 +5,7 @@ import type {
   Settings,
   Transaction,
   Work,
-} from "../types";
+} from "@/lib/types";
 
 /* Demo data. Replace or remove this module when a real data source exists. */
 

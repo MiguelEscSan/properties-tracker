@@ -1,5 +1,5 @@
 import { TODAY } from "@/lib/config";
-import { getLoans, getTransactions, getWorks } from "@/lib/db";
+import { getLoans, getTransactions, getWorks } from "@/services";
 import { amortizationSchedule, monthlyPayment } from "@/lib/allocation";
 import { createLoan, createTransaction, createWorkWithExpenses } from "@/lib/actions";
 import { formatDate, formatEuro, formatPercent } from "@/lib/format";

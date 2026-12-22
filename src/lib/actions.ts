@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { isOwnCategory, validateTransaction } from "./allocation";
 import { parseDecimal, readOptionalText, readPositiveNumber, readText } from "./form";
-import { addLoan, addTransaction, addWork, getWorks } from "./db";
+import { addLoan, addTransaction, addWork, getWorks } from "@/services";
 import type {
   Loan,
   OwnCategory,

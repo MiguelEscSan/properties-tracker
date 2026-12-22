@@ -2,7 +2,7 @@ import { TODAY } from "@/lib/config";
 import {
   getProperties,
   getTransactions,
-} from "@/lib/db";
+} from "@/services";
 import { getRentStatus, type RentStatus } from "@/lib/allocation";
 import { formatEuro } from "@/lib/format";
 import { StatCard } from "@/components/StatCard";
