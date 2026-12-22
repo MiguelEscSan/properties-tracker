@@ -9,6 +9,7 @@ import {
 import { getPropertyBalances, getRentStatus } from "@/lib/allocation";
 import { formatEuro } from "@/lib/format";
 import { summarizeYear } from "@/lib/summary";
+import { StatCard } from "@/components/StatCard";
 
 const YEAR = 2026;
 
@@ -61,18 +62,18 @@ export default async function OverviewPage() {
       )}
 
       <section className="grid grid-cols-4 gap-4">
-        <Kpi title="Ingresos" value={formatEuro(income)} note="Alquileres cobrados" />
-        <Kpi
+        <StatCard title="Ingresos" value={formatEuro(income)} note="Alquileres cobrados" />
+        <StatCard
           title="Comunes y obra"
           value={formatEuro(commonAndWorks)}
           note={`Repartidos entre ${properties.length} propiedades`}
         />
-        <Kpi
+        <StatCard
           title="Gastos de la empresa"
           value={formatEuro(companyTotal)}
           note="Repartidos entre propiedades · deducibles"
         />
-        <Kpi
+        <StatCard
           title="Parte de cada socio"
           value={Object.entries(partnerShares)
             .map(([id, amount]) => `${partnerName(id)} ${formatEuro(amount)}`)
@@ -120,12 +121,3 @@ export default async function OverviewPage() {
   );
 }
 
-function Kpi({ title, value, note }: { title: string; value: string; note: string }) {
-  return (
-    <div className="flex flex-col gap-2 rounded-xl border border-line bg-white p-5">
-      <div className="text-sm text-muted">{title}</div>
-      <div className="text-2xl font-bold">{value}</div>
-      <div className="text-xs text-muted">{note}</div>
-    </div>
-  );
-}

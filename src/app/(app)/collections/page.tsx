@@ -5,6 +5,7 @@ import {
 } from "@/lib/db";
 import { getRentStatus, type RentStatus } from "@/lib/allocation";
 import { formatEuro } from "@/lib/format";
+import { StatCard } from "@/components/StatCard";
 
 const MONTH = TODAY.slice(0, 7);
 
@@ -37,9 +38,9 @@ export default async function CollectionsPage() {
       </header>
 
       <div className="grid grid-cols-3 gap-4">
-        <Card title="Esperado este mes" value={formatEuro(expected)} />
-        <Card title="Cobrado" value={formatEuro(collected)} />
-        <Card title="Pendiente" value={formatEuro(expected - collected)} warning />
+        <StatCard title="Esperado este mes" value={formatEuro(expected)} />
+        <StatCard title="Cobrado" value={formatEuro(collected)} />
+        <StatCard title="Pendiente" value={formatEuro(expected - collected)} warning />
       </div>
 
       <section className="overflow-hidden rounded-xl border border-line bg-white">
@@ -81,15 +82,3 @@ export default async function CollectionsPage() {
   );
 }
 
-function Card({ title, value, warning }: { title: string; value: string; warning?: boolean }) {
-  return (
-    <div
-      className={`flex flex-col gap-2 rounded-xl border p-5 ${
-        warning ? "border-warn-line bg-warn-bg text-warn" : "border-line bg-white"
-      }`}
-    >
-      <div className="text-sm">{title}</div>
-      <div className="text-2xl font-bold">{value}</div>
-    </div>
-  );
-}

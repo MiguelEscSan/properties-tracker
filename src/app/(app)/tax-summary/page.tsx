@@ -4,6 +4,7 @@ import { formatEuro } from "@/lib/format";
 import { createTransaction } from "@/lib/actions";
 import { TODAY } from "@/lib/db";
 import CompanyExpenseDialog from "@/components/CompanyExpenseDialog";
+import { StatCard } from "@/components/StatCard";
 
 const YEAR = 2026;
 
@@ -58,9 +59,9 @@ export default async function TaxSummaryPage() {
       </header>
 
       <div className="grid grid-cols-3 gap-4">
-        <Card title="Total gastos de la empresa" value={formatEuro(total)} />
+        <StatCard title="Total gastos de la empresa" value={formatEuro(total)} />
         {partners.map((o) => (
-          <Card
+          <StatCard
             key={o.id}
             title={`${o.name} · ${settings.partnerShares[o.id] ?? 0} %`}
             value={formatEuro(perPartner[o.id] ?? 0)}
@@ -90,11 +91,3 @@ export default async function TaxSummaryPage() {
   );
 }
 
-function Card({ title, value }: { title: string; value: string }) {
-  return (
-    <div className="flex flex-col gap-2 rounded-xl border border-line bg-white p-5">
-      <div className="text-sm text-muted">{title}</div>
-      <div className="text-2xl font-bold">{value}</div>
-    </div>
-  );
-}
