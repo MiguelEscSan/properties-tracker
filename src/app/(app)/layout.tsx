@@ -1,11 +1,22 @@
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import Sidebar from "@/components/Sidebar";
+import { requireSession } from "@/lib/session";
 
-export default function AppLayout({ children }: { children: ReactNode }) {
+/* The guard reads the session cookie, so it runs inside Suspense to keep the rest of the route static-friendly. */
+async function GuardedShell({ children }: { children: ReactNode }) {
+  await requireSession();
   return (
     <div className="flex min-h-screen">
       <Sidebar />
       <main className="flex min-w-0 flex-1 flex-col gap-6 p-10">{children}</main>
     </div>
+  );
+}
+
+export default function AppLayout({ children }: { children: ReactNode }) {
+  return (
+    <Suspense fallback={null}>
+      <GuardedShell>{children}</GuardedShell>
+    </Suspense>
   );
 }

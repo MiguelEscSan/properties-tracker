@@ -1,3 +1,4 @@
+import { createMockAuthService } from "./auth/mock";
 import { createMockLoansService } from "./loans/mock";
 import { createMockOwnersService } from "./owners/mock";
 import { createMockPropertiesService } from "./properties/mock";
@@ -11,6 +12,7 @@ import { createMockWorksService } from "./works/mock";
  * the factories below. Pages and actions only import the domain services from here.
  */
 export const services = {
+  auth: createMockAuthService(),
   owners: createMockOwnersService(),
   properties: createMockPropertiesService(),
   transactions: createMockTransactionsService(),
