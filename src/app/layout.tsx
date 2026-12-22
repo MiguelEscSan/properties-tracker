@@ -9,7 +9,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Casa Común",
+  title: "Shared Walls",
   description: "Accounts for the properties and the partners' company expenses",
 };
 

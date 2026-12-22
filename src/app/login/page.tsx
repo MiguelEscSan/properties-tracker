@@ -8,7 +8,7 @@ export default async function LoginPage() {
   return (
     <div className="flex min-h-screen items-center justify-center p-6">
       <div className="flex w-full max-w-sm flex-col gap-5 rounded-2xl border border-line bg-white p-10">
-        <div className="text-xl font-bold text-accent">Casa Común</div>
+        <div className="text-xl font-bold text-accent">Shared Walls</div>
         <h1 className="text-2xl font-bold">Entrar</h1>
         <p className="-mt-3 text-sm text-muted">Usa tu usuario propio</p>
 
