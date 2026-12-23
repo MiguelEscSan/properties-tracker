@@ -1,6 +1,6 @@
 import { Suspense, type ReactNode } from "react";
-import Sidebar from "@/components/Sidebar";
-import { requireSession } from "@/lib/session";
+import Sidebar from "@/shared/ui/Sidebar";
+import { requireSession } from "@/features/auth/session";
 
 /* Every page here reads the signed-in user's data, so navigation is not validated as instant. */
 export const instant = false;

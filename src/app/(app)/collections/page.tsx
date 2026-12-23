@@ -1,8 +1,8 @@
-import { TODAY } from "@/lib/config";
-import { services } from "@/services";
-import { getRentStatus, type RentStatus } from "@/lib/allocation";
-import { formatEuro } from "@/lib/format";
-import { StatCard } from "@/components/StatCard";
+import { TODAY } from "@/shared/lib/config";
+import { services } from "@/composition/services";
+import { getRentStatus, type RentStatus } from "@/shared/domain/allocation";
+import { formatEuro } from "@/shared/lib/format";
+import { StatCard } from "@/shared/ui/StatCard";
 
 const MONTH = TODAY.slice(0, 7);
 

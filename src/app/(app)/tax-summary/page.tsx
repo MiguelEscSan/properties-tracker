@@ -1,10 +1,10 @@
-import { TODAY, YEAR } from "@/lib/config";
-import { services } from "@/services";
-import { splitBetweenPartners } from "@/lib/allocation";
-import { formatEuro } from "@/lib/format";
-import { createTransaction } from "@/lib/actions";
-import CompanyExpenseDialog from "@/components/CompanyExpenseDialog";
-import { StatCard } from "@/components/StatCard";
+import { TODAY, YEAR } from "@/shared/lib/config";
+import { services } from "@/composition/services";
+import { splitBetweenPartners } from "@/shared/domain/allocation";
+import { formatEuro } from "@/shared/lib/format";
+import { createTransaction } from "@/shared/actions";
+import CompanyExpenseDialog from "@/features/transactions/ui/CompanyExpenseDialog";
+import { StatCard } from "@/shared/ui/StatCard";
 
 export const instant = false;
 

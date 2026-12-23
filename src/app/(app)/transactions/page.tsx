@@ -1,9 +1,9 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { services } from "@/services";
-import { validateTransaction } from "@/lib/allocation";
-import { formatDate, formatEuro } from "@/lib/format";
-import type { Owner, Property, Scope, Transaction } from "@/lib/types";
+import { services } from "@/composition/services";
+import { validateTransaction } from "@/shared/domain/allocation";
+import { formatDate, formatEuro } from "@/shared/lib/format";
+import type { Owner, Property, Scope, Transaction } from "@/shared/domain/types";
 
 const SCOPES: { value: Scope | "all"; label: string }[] = [
   { value: "all", label: "Todos" },

@@ -1,7 +1,0 @@
-import type { Owner } from "@/lib/types";
-
-/** Verifies credentials. The login is an owner id with the mock backend, or an email with Supabase. */
-export interface AuthService {
-  /** Returns the owner when the credentials are valid, otherwise null. */
-  signIn(login: string, password: string): Promise<Owner | null>;
-}

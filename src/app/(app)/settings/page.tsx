@@ -1,5 +1,5 @@
-import { services } from "@/services";
-import { formatPercent } from "@/lib/format";
+import { services } from "@/composition/services";
+import { formatPercent } from "@/shared/lib/format";
 
 export const instant = false;
 

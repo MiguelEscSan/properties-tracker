@@ -1,7 +1,7 @@
 import { Suspense } from "react";
-import { services } from "@/services";
-import { signInAction } from "@/lib/auth-actions";
-import { dataBackend } from "@/lib/supabase/config";
+import { services } from "@/composition/services";
+import { signInAction } from "@/features/auth/ui/actions";
+import { dataBackend } from "@/shared/infrastructure/supabase/config";
 
 export default function LoginPage({
   searchParams,

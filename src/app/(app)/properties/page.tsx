@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { services } from "@/services";
-import { formatDate } from "@/lib/format";
+import { services } from "@/composition/services";
+import { formatDate } from "@/shared/lib/format";
 
 export const instant = false;
 

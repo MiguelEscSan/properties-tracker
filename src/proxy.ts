@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { dataBackend, supabaseEnv } from "@/lib/supabase/config";
-import { SESSION_COOKIE } from "@/lib/session-cookie";
+import { dataBackend, supabaseEnv } from "@/shared/infrastructure/supabase/config";
+import { SESSION_COOKIE } from "@/features/auth/infrastructure/session-cookie";
 
 /*
  * Optimistic check only. With Supabase it also refreshes the session cookies,

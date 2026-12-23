@@ -1,13 +1,13 @@
-import { TODAY } from "@/lib/config";
-import { services } from "@/services";
-import { amortizationSchedule, monthlyPayment } from "@/lib/allocation";
-import { createLoan, createTransaction, createWorkWithExpenses } from "@/lib/actions";
-import { formatDate, formatEuro, formatPercent } from "@/lib/format";
-import type { WorksType } from "@/lib/types";
-import Tabs from "@/components/Tabs";
-import WorkWizard from "@/components/WorkWizard";
-import WorkExpenseDialog from "@/components/WorkExpenseDialog";
-import LoanDialog from "@/components/LoanDialog";
+import { TODAY } from "@/shared/lib/config";
+import { services } from "@/composition/services";
+import { amortizationSchedule, monthlyPayment } from "@/shared/domain/allocation";
+import { createLoan, createTransaction, createWorkWithExpenses } from "@/shared/actions";
+import { formatDate, formatEuro, formatPercent } from "@/shared/lib/format";
+import type { WorksType } from "@/shared/domain/types";
+import Tabs from "@/shared/ui/Tabs";
+import WorkWizard from "@/features/works/ui/WorkWizard";
+import WorkExpenseDialog from "@/features/works/ui/WorkExpenseDialog";
+import LoanDialog from "@/features/loans/ui/LoanDialog";
 
 const WORKS_TYPE_OPTIONS = [
   { value: "works", label: "Obra" },

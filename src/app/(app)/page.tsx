@@ -1,10 +1,10 @@
-import { TODAY, YEAR } from "@/lib/config";
+import { TODAY, YEAR } from "@/shared/lib/config";
 import Link from "next/link";
-import { services } from "@/services";
-import { getPropertyBalances, getRentStatus } from "@/lib/allocation";
-import { formatEuro } from "@/lib/format";
-import { summarizeYear } from "@/lib/summary";
-import { StatCard } from "@/components/StatCard";
+import { services } from "@/composition/services";
+import { getPropertyBalances, getRentStatus } from "@/shared/domain/allocation";
+import { formatEuro } from "@/shared/lib/format";
+import { summarizeYear } from "@/shared/domain/summary";
+import { StatCard } from "@/shared/ui/StatCard";
 
 export const instant = false;
 

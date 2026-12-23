@@ -1,14 +1,14 @@
-import { TODAY } from "@/lib/config";
+import { TODAY } from "@/shared/lib/config";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { services } from "@/services";
-import { getRentStatus } from "@/lib/allocation";
-import { createTransaction } from "@/lib/actions";
-import { OWN_CATEGORY_LABELS } from "@/lib/labels";
-import { formatDate, formatEuro } from "@/lib/format";
-import type { OwnCategory } from "@/lib/types";
-import PropertyTabs from "@/components/PropertyTabs";
-import ExpenseDialog from "@/components/ExpenseDialog";
+import { services } from "@/composition/services";
+import { getRentStatus } from "@/shared/domain/allocation";
+import { createTransaction } from "@/shared/actions";
+import { OWN_CATEGORY_LABELS } from "@/shared/lib/labels";
+import { formatDate, formatEuro } from "@/shared/lib/format";
+import type { OwnCategory } from "@/shared/domain/types";
+import PropertyTabs from "@/features/properties/ui/PropertyTabs";
+import ExpenseDialog from "@/features/properties/ui/ExpenseDialog";
 
 export const instant = false;
 
