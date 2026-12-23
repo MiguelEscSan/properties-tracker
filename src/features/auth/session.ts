@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { services } from "@/composition/services";
 import { createSupabaseServerClient } from "@/shared/infrastructure/supabase/server";
-import { dataBackend } from "@/shared/infrastructure/supabase/config";
+import { dataBackend } from "@/shared/lib/data-backend";
 import { SESSION_COOKIE } from "@/features/auth/infrastructure/session-cookie";
 import { createSessionToken, readSessionToken } from "@/features/auth/infrastructure/session-token";
 
@@ -21,6 +21,11 @@ export async function startSession(userId: string): Promise<void> {
     path: "/",
     secure: process.env.NODE_ENV === "production",
   });
+}
+
+/** Removes the session cookie used by the mock backend. */
+export async function endSession(): Promise<void> {
+  (await cookies()).delete(SESSION_COOKIE);
 }
 
 /**

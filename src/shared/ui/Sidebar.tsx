@@ -13,7 +13,7 @@ const ITEMS = [
   { href: "/settings", label: "Ajustes" },
 ];
 
-export default function Sidebar() {
+export default function Sidebar({ signOut }: { signOut: () => Promise<void> }) {
   const pathname = usePathname();
   return (
     <aside className="flex w-56 shrink-0 flex-col gap-1 border-r border-line bg-sidebar p-5">
@@ -35,12 +35,14 @@ export default function Sidebar() {
           </Link>
         );
       })}
-      <Link
-        href="/login"
-        className="mt-auto px-3 py-2 text-xs text-muted hover:text-ink-soft"
-      >
-        Cerrar sesión (demo)
-      </Link>
+      <form action={signOut} className="mt-auto">
+        <button
+          type="submit"
+          className="px-3 py-2 text-xs text-muted hover:text-ink-soft"
+        >
+          Cerrar sesión
+        </button>
+      </form>
     </aside>
   );
 }

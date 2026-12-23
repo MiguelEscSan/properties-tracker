@@ -30,5 +30,9 @@ export function createSupabaseAuthService(): AuthService {
         .single();
       return (owner as Owner | null) ?? null;
     },
+    async signOut() {
+      const supabase = await createSupabaseServerClient();
+      await supabase.auth.signOut();
+    },
   };
 }

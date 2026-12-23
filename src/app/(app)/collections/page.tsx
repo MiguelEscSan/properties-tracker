@@ -1,7 +1,7 @@
 import { TODAY } from "@/shared/lib/config";
 import { services } from "@/composition/services";
 import { getRentStatus, type RentStatus } from "@/shared/domain/allocation";
-import { formatEuro } from "@/shared/lib/format";
+import { formatEuro, formatMonth } from "@/shared/lib/format";
 import { StatCard } from "@/shared/ui/StatCard";
 
 const MONTH = TODAY.slice(0, 7);
@@ -32,7 +32,7 @@ export default async function CollectionsPage() {
       <header>
         <h1 className="text-3xl font-bold">Cobros de alquiler</h1>
         <p className="mt-1 text-sm text-muted">
-          Diciembre 2026 · cobros esperados frente a registrados
+          {formatMonth(MONTH)} · cobros esperados frente a registrados
         </p>
       </header>
 

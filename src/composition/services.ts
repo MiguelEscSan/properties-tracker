@@ -1,4 +1,4 @@
-import { dataBackend } from "@/shared/infrastructure/supabase/config";
+import { dataBackend } from "@/shared/lib/data-backend";
 import { createSupabaseServices } from "@/composition/supabase";
 import { createMockAuthService } from "@/features/auth/infrastructure/mock";
 import { createMockLoansService } from "@/features/loans/infrastructure/mock";

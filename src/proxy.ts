@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { dataBackend, supabaseEnv } from "@/shared/infrastructure/supabase/config";
+import { dataBackend } from "@/shared/lib/data-backend";
+import { supabaseEnv } from "@/shared/infrastructure/supabase/config";
 import { SESSION_COOKIE } from "@/features/auth/infrastructure/session-cookie";
 
 /*

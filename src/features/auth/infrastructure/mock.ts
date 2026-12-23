@@ -13,5 +13,8 @@ export function createMockAuthService(): AuthService {
       const owner = seedOwners.find((o) => o.id === login);
       return owner ? structuredClone(owner) : null;
     },
+    async signOut() {
+      // Nothing to end: the signed session cookie is removed by endSession().
+    },
   };
 }
