@@ -1,7 +1,9 @@
 import { TODAY } from "@/shared/lib/config";
 import { services } from "@/composition/services";
 import { amortizationSchedule, monthlyPayment } from "@/shared/domain/allocation";
-import { createLoan, createTransaction, createWorkWithExpenses } from "@/shared/actions";
+import { createLoan } from "@/features/loans/ui/actions";
+import { createTransaction } from "@/features/transactions/ui/actions";
+import { createWorkWithExpenses } from "@/features/works/ui/actions";
 import { formatDate, formatEuro, formatPercent } from "@/shared/lib/format";
 import type { WorksType } from "@/shared/domain/types";
 import Tabs from "@/shared/ui/Tabs";

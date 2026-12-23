@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { services } from "@/composition/services";
 import { getRentStatus } from "@/shared/domain/allocation";
-import { createTransaction } from "@/shared/actions";
+import { createTransaction } from "@/features/transactions/ui/actions";
 import { OWN_CATEGORY_LABELS } from "@/shared/lib/labels";
 import { formatDate, formatEuro } from "@/shared/lib/format";
 import type { OwnCategory } from "@/shared/domain/types";

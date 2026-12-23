@@ -1,8 +1,8 @@
 import { TODAY, YEAR } from "@/shared/lib/config";
 import { services } from "@/composition/services";
-import { splitBetweenPartners } from "@/shared/domain/allocation";
+import { summarizeDeductibles } from "@/features/tax/domain/deductible";
 import { formatEuro } from "@/shared/lib/format";
-import { createTransaction } from "@/shared/actions";
+import { createTransaction } from "@/features/transactions/ui/actions";
 import CompanyExpenseDialog from "@/features/transactions/ui/CompanyExpenseDialog";
 import { StatCard } from "@/shared/ui/StatCard";
 
@@ -15,27 +15,7 @@ export default async function TaxSummaryPage() {
     services.transactions.list(),
   ]);
 
-  const deductible = transactions.filter(
-    (t) =>
-      t.kind === "expense" &&
-      t.scope === "company" &&
-      t.deductible === true &&
-      t.date.startsWith(String(YEAR)),
-  );
-  const total = deductible.reduce((s, t) => s + t.amount, 0);
-
-  // Expenses paid by one partner count fully for them; "both" follows the shares.
-  const perPartner: Record<string, number> = {};
-  for (const t of deductible) {
-    if (t.paidBy === "both") {
-      const parts = splitBetweenPartners(t.amount, settings.partnerShares);
-      for (const [id, amount] of Object.entries(parts)) {
-        perPartner[id] = (perPartner[id] ?? 0) + amount;
-      }
-    } else if (t.paidBy) {
-      perPartner[t.paidBy] = (perPartner[t.paidBy] ?? 0) + t.amount;
-    }
-  }
+  const { deductible, total, perPartner } = summarizeDeductibles(transactions, YEAR, settings.partnerShares);
 
   const partners = owners.filter((o) => o.role === "partner");
 
