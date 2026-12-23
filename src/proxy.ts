@@ -1,15 +1,42 @@
+import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { dataBackend, supabaseEnv } from "@/lib/supabase/config";
 import { SESSION_COOKIE } from "@/lib/session-cookie";
 
 /*
- * Optimistic check only: redirects requests without a session cookie to /login.
- * The real authorization happens in requireSession(), on the server.
+ * Optimistic check only. With Supabase it also refreshes the session cookies,
+ * which is required so sessions do not expire without notice. The real
+ * authorization happens in requireSession() and in the RLS policies.
  */
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
+  if (dataBackend === "supabase") return supabaseProxy(request);
+
   if (!request.cookies.get(SESSION_COOKIE)) {
     return NextResponse.redirect(new URL("/login", request.url));
   }
   return NextResponse.next();
+}
+
+async function supabaseProxy(request: NextRequest) {
+  const { url, anonKey } = supabaseEnv();
+  let response = NextResponse.next({ request });
+
+  const supabase = createServerClient(url, anonKey, {
+    cookies: {
+      getAll: () => request.cookies.getAll(),
+      setAll(cookiesToSet) {
+        for (const { name, value } of cookiesToSet) request.cookies.set(name, value);
+        response = NextResponse.next({ request });
+        for (const { name, value, options } of cookiesToSet) {
+          response.cookies.set(name, value, options);
+        }
+      },
+    },
+  });
+
+  const { data } = await supabase.auth.getUser();
+  if (!data.user) return NextResponse.redirect(new URL("/login", request.url));
+  return response;
 }
 
 export const config = {

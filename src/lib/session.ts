@@ -1,6 +1,8 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { services } from "@/services";
+import { createSupabaseServerClient } from "./supabase/server";
+import { dataBackend } from "./supabase/config";
 import { SESSION_COOKIE } from "./session-cookie";
 import { createSessionToken, readSessionToken } from "./session-token";
 
@@ -25,6 +27,13 @@ export async function startSession(userId: string): Promise<void> {
  * signature and that the owner really exists before any protected page renders.
  */
 export async function requireSession(): Promise<string> {
+  if (dataBackend === "supabase") {
+    // getUser() verifies the token with Supabase Auth; getSession() only reads the cookie.
+    const supabase = await createSupabaseServerClient();
+    const { data } = await supabase.auth.getUser();
+    if (!data.user) redirect("/login");
+    return data.user.id;
+  }
   const value = (await cookies()).get(SESSION_COOKIE)?.value;
   const userId = value ? readSessionToken(value, sessionSecret()) : undefined;
   const owners = await services.owners.list();

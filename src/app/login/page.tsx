@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { services } from "@/services";
 import { signInAction } from "@/lib/auth-actions";
+import { dataBackend } from "@/lib/supabase/config";
 
 export default function LoginPage({
   searchParams,
@@ -26,16 +27,29 @@ async function LoginForm({ searchParams }: { searchParams: Promise<{ error?: str
         <div className="text-xl font-bold text-accent">Shared Walls</div>
         <h1 className="text-2xl font-bold">Entrar</h1>
 
-        <label className="flex flex-col gap-1 text-sm text-ink-soft">
-          Usuario
-          <select name="userId" required className="rounded-lg border border-line px-3 py-3">
-            {owners.map((o) => (
-              <option key={o.id} value={o.id}>
-                {o.name}
-              </option>
-            ))}
-          </select>
-        </label>
+        {dataBackend === "supabase" ? (
+          <label className="flex flex-col gap-1 text-sm text-ink-soft">
+            Correo
+            <input
+              type="email"
+              name="login"
+              required
+              autoComplete="username"
+              className="rounded-lg border border-line px-3 py-3"
+            />
+          </label>
+        ) : (
+          <label className="flex flex-col gap-1 text-sm text-ink-soft">
+            Usuario
+            <select name="login" required className="rounded-lg border border-line px-3 py-3">
+              {owners.map((o) => (
+                <option key={o.id} value={o.id}>
+                  {o.name}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
         <label className="flex flex-col gap-1 text-sm text-ink-soft">
           Clave
           <input
