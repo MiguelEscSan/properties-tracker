@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { services } from "@/services";
@@ -28,6 +29,8 @@ export async function startSession(userId: string): Promise<void> {
  */
 export async function requireSession(): Promise<void> {
   if (dataBackend === "supabase") {
+    // Token checks read the clock; mark the route as request-time so it is not prerendered.
+    await connection();
     // getUser() verifies the token with Supabase Auth; getSession() only reads the cookie.
     const supabase = await createSupabaseServerClient();
     const { data } = await supabase.auth.getUser();
