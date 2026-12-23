@@ -2,6 +2,9 @@ import { Suspense, type ReactNode } from "react";
 import Sidebar from "@/components/Sidebar";
 import { requireSession } from "@/lib/session";
 
+/* Every page here reads the signed-in user's data, so navigation is not validated as instant. */
+export const instant = false;
+
 /* The guard reads the session cookie, so it runs inside Suspense to keep the rest of the route static-friendly. */
 async function GuardedShell({ children }: { children: ReactNode }) {
   await requireSession();
