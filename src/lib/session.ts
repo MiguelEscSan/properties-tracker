@@ -26,17 +26,16 @@ export async function startSession(userId: string): Promise<void> {
  * Server-side guard. The proxy only checks that a cookie exists; this verifies the
  * signature and that the owner really exists before any protected page renders.
  */
-export async function requireSession(): Promise<string> {
+export async function requireSession(): Promise<void> {
   if (dataBackend === "supabase") {
     // getUser() verifies the token with Supabase Auth; getSession() only reads the cookie.
     const supabase = await createSupabaseServerClient();
     const { data } = await supabase.auth.getUser();
     if (!data.user) redirect("/login");
-    return data.user.id;
+    return;
   }
   const value = (await cookies()).get(SESSION_COOKIE)?.value;
   const userId = value ? readSessionToken(value, sessionSecret()) : undefined;
   const owners = await services.owners.list();
   if (!userId || !owners.some((o) => o.id === userId)) redirect("/login");
-  return userId;
 }
