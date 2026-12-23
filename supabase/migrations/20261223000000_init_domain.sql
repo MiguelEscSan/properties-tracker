@@ -112,7 +112,24 @@ as $$
   select property_id from public.tenant where user_id = (select auth.uid());
 $$;
 
+create or replace function public.current_owner_is_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (
+    select 1
+    from public.profiles p
+    join public.owner o on o.id = p.owner_id
+    where p.id = (select auth.uid()) and o.role = 'admin'
+  );
+$$;
+
 revoke all on function public.current_owner_id() from public, anon;
+revoke all on function public.current_owner_is_admin() from public, anon;
+grant execute on function public.current_owner_is_admin() to authenticated;
 revoke all on function public.tenant_property_ids() from public, anon;
 grant execute on function public.current_owner_id() to authenticated;
 grant execute on function public.tenant_property_ids() to authenticated;
@@ -132,16 +149,25 @@ create policy profiles_select_own on public.profiles
   for select to authenticated
   using (id = (select auth.uid()));
 
--- Owners: owners manage the owner list and shares; nobody else reads them.
-create policy owner_owner_all on public.owner
-  for all to authenticated
-  using (public.current_owner_id() is not null)
-  with check (public.current_owner_id() is not null);
+-- Owners and shares: every owner reads them; only admins change them.
+-- Without the admin check, a partner could change its own role or other shares.
+create policy owner_select on public.owner
+  for select to authenticated
+  using (public.current_owner_id() is not null);
 
-create policy partner_share_owner_all on public.partner_share
+create policy owner_admin_write on public.owner
   for all to authenticated
-  using (public.current_owner_id() is not null)
-  with check (public.current_owner_id() is not null);
+  using (public.current_owner_is_admin())
+  with check (public.current_owner_is_admin());
+
+create policy partner_share_select on public.partner_share
+  for select to authenticated
+  using (public.current_owner_id() is not null);
+
+create policy partner_share_admin_write on public.partner_share
+  for all to authenticated
+  using (public.current_owner_is_admin())
+  with check (public.current_owner_is_admin());
 
 -- Properties: owners manage their own properties; a tenant reads the one they rent.
 create policy property_owner_all on public.property
@@ -163,23 +189,40 @@ create policy tenant_self_select on public.tenant
   for select to authenticated
   using (user_id = (select auth.uid()));
 
--- Finance: loans, works and transactions are visible to owners only.
-create policy loan_owner_all on public.loan
-  for all to authenticated
-  using (public.current_owner_id() is not null)
-  with check (public.current_owner_id() is not null);
+-- Finance: any owner reads and records entries; only admins delete them.
+-- Partners cannot erase the shared ledger.
+create policy loan_select on public.loan
+  for select to authenticated using (public.current_owner_id() is not null);
+create policy loan_insert on public.loan
+  for insert to authenticated with check (public.current_owner_id() is not null);
+create policy loan_update on public.loan
+  for update to authenticated using (public.current_owner_id() is not null) with check (public.current_owner_id() is not null);
+create policy loan_admin_delete on public.loan
+  for delete to authenticated using (public.current_owner_is_admin());
 
-create policy work_owner_all on public.work
-  for all to authenticated
-  using (public.current_owner_id() is not null)
-  with check (public.current_owner_id() is not null);
+create policy work_select on public.work
+  for select to authenticated using (public.current_owner_id() is not null);
+create policy work_insert on public.work
+  for insert to authenticated with check (public.current_owner_id() is not null);
+create policy work_update on public.work
+  for update to authenticated using (public.current_owner_id() is not null) with check (public.current_owner_id() is not null);
+create policy work_admin_delete on public.work
+  for delete to authenticated using (public.current_owner_is_admin());
 
-create policy work_property_owner_all on public.work_property
-  for all to authenticated
-  using (public.current_owner_id() is not null)
-  with check (public.current_owner_id() is not null);
+create policy work_property_select on public.work_property
+  for select to authenticated using (public.current_owner_id() is not null);
+create policy work_property_insert on public.work_property
+  for insert to authenticated with check (public.current_owner_id() is not null);
+create policy work_property_update on public.work_property
+  for update to authenticated using (public.current_owner_id() is not null) with check (public.current_owner_id() is not null);
+create policy work_property_admin_delete on public.work_property
+  for delete to authenticated using (public.current_owner_is_admin());
 
-create policy transaction_owner_all on public.transaction
-  for all to authenticated
-  using (public.current_owner_id() is not null)
-  with check (public.current_owner_id() is not null);
+create policy transaction_select on public.transaction
+  for select to authenticated using (public.current_owner_id() is not null);
+create policy transaction_insert on public.transaction
+  for insert to authenticated with check (public.current_owner_id() is not null);
+create policy transaction_update on public.transaction
+  for update to authenticated using (public.current_owner_id() is not null) with check (public.current_owner_id() is not null);
+create policy transaction_admin_delete on public.transaction
+  for delete to authenticated using (public.current_owner_is_admin());
