@@ -20,6 +20,8 @@ const SCOPE_LABEL: Record<Scope, string> = {
   company: "Empresa · deducible",
 };
 
+export const instant = false;
+
 export default async function TransactionsPage({
   searchParams,
 }: {

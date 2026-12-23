@@ -6,6 +6,8 @@ import { formatEuro } from "@/lib/format";
 import { summarizeYear } from "@/lib/summary";
 import { StatCard } from "@/components/StatCard";
 
+export const instant = false;
+
 export default async function OverviewPage() {
   const [owners, properties, transactions, settings] = await Promise.all([
     services.owners.list(),

@@ -6,6 +6,8 @@ import { createTransaction } from "@/lib/actions";
 import CompanyExpenseDialog from "@/components/CompanyExpenseDialog";
 import { StatCard } from "@/components/StatCard";
 
+export const instant = false;
+
 export default async function TaxSummaryPage() {
   const [owners, settings, transactions] = await Promise.all([
     services.owners.list(),

@@ -16,6 +16,8 @@ const WORKS_TYPE_OPTIONS = [
   { value: "electricity", label: "Luz" },
 ] satisfies { value: WorksType; label: string }[];
 
+export const instant = false;
+
 export default async function WorksAndLoanPage() {
   const [works, loans, transactions] = await Promise.all([
     services.works.list(),

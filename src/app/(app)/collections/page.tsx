@@ -13,6 +13,8 @@ const STATUS_BADGE: Record<RentStatus, { text: string; className: string }> = {
   no_tenant: { text: "Sin contrato", className: "bg-chip text-muted" },
 };
 
+export const instant = false;
+
 export default async function CollectionsPage() {
   const properties = await services.properties.list();
   const transactions = await services.transactions.list();

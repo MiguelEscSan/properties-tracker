@@ -10,6 +10,8 @@ import type { OwnCategory } from "@/lib/types";
 import PropertyTabs from "@/components/PropertyTabs";
 import ExpenseDialog from "@/components/ExpenseDialog";
 
+export const instant = false;
+
 export default async function PropertyPage({
   params,
 }: {

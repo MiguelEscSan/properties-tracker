@@ -1,6 +1,8 @@
 import { services } from "@/services";
 import { formatPercent } from "@/lib/format";
 
+export const instant = false;
+
 export default async function SettingsPage() {
   const [owners, settings] = await Promise.all([services.owners.list(), services.settings.get()]);
   const partners = owners.filter((o) => o.role === "partner");
