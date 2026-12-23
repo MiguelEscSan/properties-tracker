@@ -3,6 +3,7 @@ import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { connection } from "next/server";
 import { supabaseEnv } from "@/shared/infrastructure/supabase/config";
+import type { Database } from "@/shared/infrastructure/supabase/database.types";
 
 /** Server client bound to the current request cookies, so RLS applies to the logged-in user. */
 export async function createSupabaseServerClient() {
@@ -10,7 +11,7 @@ export async function createSupabaseServerClient() {
   await connection();
   const { url, anonKey } = supabaseEnv();
   const cookieStore = await cookies();
-  return createServerClient(url, anonKey, {
+  return createServerClient<Database>(url, anonKey, {
     cookies: {
       getAll: () => cookieStore.getAll(),
       setAll(cookiesToSet) {

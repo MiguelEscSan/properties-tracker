@@ -2,6 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { dataBackend } from "@/shared/lib/data-backend";
 import { supabaseEnv } from "@/shared/infrastructure/supabase/config";
+import type { Database } from "@/shared/infrastructure/supabase/database.types";
 import { SESSION_COOKIE } from "@/features/auth/infrastructure/session-cookie";
 
 /*
@@ -22,7 +23,7 @@ async function supabaseProxy(request: NextRequest) {
   const { url, anonKey } = supabaseEnv();
   let response = NextResponse.next({ request });
 
-  const supabase = createServerClient(url, anonKey, {
+  const supabase = createServerClient<Database>(url, anonKey, {
     cookies: {
       getAll: () => request.cookies.getAll(),
       setAll(cookiesToSet) {
