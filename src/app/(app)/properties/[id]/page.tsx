@@ -10,11 +10,6 @@ import type { OwnCategory } from "@/lib/types";
 import PropertyTabs from "@/components/PropertyTabs";
 import ExpenseDialog from "@/components/ExpenseDialog";
 
-export async function generateStaticParams() {
-  const properties = await services.properties.list();
-  return properties.map((p) => ({ id: p.id }));
-}
-
 export default async function PropertyPage({
   params,
 }: {

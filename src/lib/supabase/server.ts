@@ -1,10 +1,13 @@
 import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 import { supabaseEnv } from "./config";
 
 /** Server client bound to the current request cookies, so RLS applies to the logged-in user. */
 export async function createSupabaseServerClient() {
+  // The Supabase client reads the clock; mark the render as request-time so it is not prerendered.
+  await connection();
   const { url, anonKey } = supabaseEnv();
   const cookieStore = await cookies();
   return createServerClient(url, anonKey, {
